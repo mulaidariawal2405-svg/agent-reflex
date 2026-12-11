@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Reflex, VALORANT Style Aim Trainer</title>
+<meta name="description" content="Agent Reflex is a fast browser aim trainer inspired by VALORANT. Hit targets, build combos, and beat your reaction time in 60 seconds.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="logo">AGENT<span>REFLEX</span></div>
+  <div class="topbar-right">
+    <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true">Sound: On</button>
+    <button id="helpBtn" class="chip-btn" type="button">How to play</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- START SCREEN -->
+  <section id="startScreen" class="screen active">
+    <p class="eyebrow">CLOUD9 x JETBRAINS HACKATHON, CATEGORY 3 MINI GAME</p>
+    <h1>Agent Reflex</h1>
+    <p class="tagline">A VALORANT style aim trainer. Sixty seconds. One crosshair. How fast are your hands?</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h2>Click targets</h2>
+        <p>Targets pop up across the arena. Click them before they vanish.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h2>Hit the core</h2>
+        <p>The glowing center is a headshot. It scores double and keeps your combo alive.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h2>Beat the clock</h2>
+        <p>Every 10 hits the game speeds up. Misses break your combo and cost accuracy.</p>
+      </div>
+    </div>
+
+    <div class="setup">
+      <label>
+        Difficulty
+        <select id="difficultySelect">
+          <option value="rookie">Rookie, slow and large</option>
+          <option value="agent" selected>Agent, balanced</option>
+          <option value="radiant">Radiant, fast and small</option>
+        </select>
+      </label>
+      <label>
+        Round length
+        <select id="durationSelect">
+          <option value="30">30 seconds</option>
+          <option value="60" selected>60 seconds</option>
+          <option value="90">90 seconds</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="startBtn" class="cta" type="button">Start round</button>
+    <p class="best-line" id="bestLine">No personal best yet. Set one.</p>
+    <p class="hint">Tip: keyboard shortcut, press Enter to start, R to restart after a round.</p>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-item"><span>Score</span><strong id="scoreVal">0</strong></div>
+      <div class="hud-item"><span>Time</span><strong id="timeVal">60</strong></div>
+      <div class="hud-item"><span>Combo</span><strong id="comboVal">x0</strong></div>
+      <div class="hud-item"><span>Accuracy</span><strong id="accVal">100%</strong></div>
+      <div class="hud-item"><span>Level</span><strong id="levelVal">1</strong></div>
+      <div class="hud-item"><span>Hits</span><strong id="hitsVal">0</strong></div>
+    </div>
+    <div class="progress-wrap"><div id="timeBar" class="progress-bar"></div></div>
+    <div id="arena" class="arena" role="application" aria-label="Aim trainer arena. Click the targets as they appear.">
+      <div id="countdown" class="countdown" hidden>3</div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="game-footer">
+      <button id="quitBtn" class="ghost-btn" type="button">Quit round</button>
+      <p>Click a target to score. Click empty space and you miss.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS SCREEN -->
+  <section id="resultScreen" class="screen">
+    <p class="eyebrow">ROUND COMPLETE</p>
+    <h1 id="gradeVal">Grade A</h1>
+    <p class="tagline" id="resultTitle">Solid aim. Your crosshair is warming up.</p>
+    <p id="newBest" class="new-best" hidden>New personal best!</p>
+    <div class="stats">
+      <div class="stat"><span>Final score</span><strong id="finalScore">0</strong></div>
+      <div class="stat"><span>Targets hit</span><strong id="finalHits">0</strong></div>
+      <div class="stat"><span>Accuracy</span><strong id="finalAcc">0%</strong></div>
+      <div class="stat"><span>Avg reaction</span><strong id="finalReact">0 ms</strong></div>
+      <div class="stat"><span>Best combo</span><strong id="finalCombo">x0</strong></div>
+      <div class="stat"><span>Headshots</span><strong id="finalHead">0</strong></div>
+    </div>
+    <div class="btn-row">
+      <button id="againBtn" class="cta" type="button">Play again</button>
+      <button id="menuBtn" class="ghost-btn" type="button">Change settings</button>
+    </div>
+    <p class="best-line" id="resultBestLine"></p>
+  </section>
+
+  <!-- HELP MODAL -->
+  <div id="helpModal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">How to play</h2>
+      <ol>
+        <li>Pick a difficulty and a round length, then press Start round.</li>
+        <li>Targets appear at random spots. Click one before it shrinks away.</li>
+        <li>The bright center is a headshot, worth double points.</li>
+        <li>Consecutive hits raise your combo multiplier, up to x5.</li>
+        <li>Clicking empty space counts as a miss and resets the combo.</li>
+        <li>Every 10 hits, targets get faster and smaller. Survive the clock.</li>
+      </ol>
+      <p><strong>Scoring:</strong> hit 100 points, headshot 200, plus 10 points per combo step. A missed target costs nothing except the combo.</p>
+      <button id="closeHelpBtn" class="cta" type="button">Got it</button>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Agent Reflex, a fan made training mini game inspired by VALORANT. Not affiliated with Riot Games. Built for the Cloud9 x JetBrains hackathon.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
