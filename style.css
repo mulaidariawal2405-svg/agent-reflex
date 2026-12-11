@@ -160,6 +160,10 @@ h1 { font-size: clamp(40px, 7vw, 64px); margin: 0 0 8px; line-height: 1; }
   touch-action: manipulation;
 }
 
+.countdown[hidden] {
+  display: none;
+}
+
 .countdown {
   position: absolute;
   inset: 0;
