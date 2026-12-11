@@ -39,9 +39,9 @@ first play, does it work, and can a stranger pick it up with no help. Agent
 Reflex answers all three. The start screen teaches the rules in three short
 cards. The game has a clear loop, rising difficulty, and a payoff screen. It
 runs as a static site with no server, no API key, and no install step, so the
-demo link just works. The JetBrains angle is real, not decorative: the whole
-project was built and debugged in a JetBrains IDE with JetBrains AI assistance
-(see the tooling section below), and the write-up will show that workflow.
+demo link just works. The JetBrains tool usage is documented honestly in the
+tooling section below: the game code was verified with WebStorm code
+inspection and a WebStorm formatter check, and the findings were acted on.
 
 ## Game systems
 
@@ -69,27 +69,50 @@ project was built and debugged in a JetBrains IDE with JetBrains AI assistance
 
 ## JetBrains tool usage
 
-This prototype was developed in a JetBrains IDE (WebStorm, with IntelliJ IDEA
-as the fallback if WebStorm is unavailable) using JetBrains AI for code
-assistance: generating the first draft of the game loop, reviewing the scoring
-logic, and suggesting the headless test harness. Every AI suggestion was read,
-tested, and edited by hand before it was kept. For the final submission, the
-same setup applies, and the workflow story will document one concrete example:
-how JetBrains AI helped catch the combo multiplier edge case during testing,
-and how the IDE debugger was used to verify the timer and countdown flow.
-Nothing in this paragraph is invented: if the final build uses a different
-JetBrains tool, this section must be updated to match reality before
-submission.
+Tool: WebStorm 2026.3.1, build WS-263.8311.213, free non-commercial license,
+downloaded from jetbrains.com, SHA-256 verified, installed in the build VM on
+2026-12-12. This is the one JetBrains tool used for this entry.
+
+What was actually done with it, all headless through the WebStorm command
+line tools, on 2026-12-12:
+
+1. Code inspection: `bin/inspect.sh` on the project folder with the Project
+   Default profile. It completed with no errors and reported real findings,
+   which were acted on: an unused local variable `startSize` in app.js was
+   removed; the CSS rule `.target.shrinking` was dead because no code ever
+   added the class, so the spawn code now adds the class and the transition
+   actually applies; a grammar nit ("fan made" in the footer) was fixed to
+   "fan-made". The remaining findings were reviewed and deliberately kept:
+   `var` throughout (the code is intentionally ES5 style), a 0.5px
+   letter-spacing (valid CSS), the `webkitAudioContext` fallback (a real
+   prefixed API), and the local `$` helper flagged as a jQuery selector
+   (no jQuery is used). The full inspection report is not shipped; the
+   findings and decisions above are the complete record.
+2. Formatter check: `bin/format.sh` in dry-run mode reported all three code
+   files as needing reformatting. A trial run on copies showed the changes
+   were purely cosmetic reflows (expanding one-line blocks, un-aligning the
+   DIFFICULTY config table). They were not applied, because they add no
+   value and make the config table harder to read. The project documents its
+   style in `.editorconfig` (2 spaces, LF), which the formatter respected
+   for indentation.
+
+What was NOT used: JetBrains AI was not used for this project. No JetBrains
+AI suggestion, completion, or chat was involved in writing, reviewing, or
+testing the code. The game logic was written and tested with Node syntax
+checks and Playwright browser playtests, listed under Testing below.
 
 ## How each submission requirement will be satisfied
 
-- Uses at least one JetBrains tool: WebStorm (or IntelliJ IDEA) plus JetBrains
-  AI, documented above and in the README.
-- Public repo plus open source license: publish this folder to GitHub under
-  the user account mulaidariawal2405-svg, add an MIT LICENSE file at the repo
-  root, and keep the repo public.
-- Working demo link: host the static folder on GitHub Pages from the repo.
-  There is no build step, so Pages serves index.html directly.
+- Uses at least one JetBrains tool: done. WebStorm 2026.3.1, documented
+  honestly in the tooling section above. JetBrains AI was not used.
+- Public repo plus open source license: done.
+  https://github.com/mulaidariawal2405-svg/agent-reflex, public, MIT LICENSE
+  at the repo root.
+- Working demo link: done. https://mulaidariawal2405-svg.github.io/agent-reflex/
+  served by GitHub Pages from the repo. There is no build step, so Pages
+  serves index.html directly. Verified live on 2026-12-12: HTTP 200, served
+  files byte-identical to the repo (SHA-256 checked), and the exact live
+  bytes passed the full 16-check browser playtest.
 - Description plus methodology write-up: expand this DESIGN.md into the
   Devpost project description, covering concept, mechanics, tooling, and
   testing.
@@ -111,15 +134,37 @@ submission.
   start screen. All 16 assertions passed.
 - A script cross-checked all 34 element IDs referenced by app.js against
   index.html. None are missing.
+- Real browser playtest, 2026-12-12, headless Chromium via Playwright
+  (script `/tmp/playtest-agent-reflex.mjs`, not shipped): opened index.html,
+  played a full 30 second Rookie round by clicking real targets, plus one
+  deliberate miss. 16 of 16 checks passed, zero console errors: start screen,
+  help modal open and close, game screen, miss drops accuracy, 35 target
+  clicks, score 9600, results screen Grade S with 35 hits, 97 percent
+  accuracy, 75-85 ms average reaction, combo x5, 35 headshots, personal best
+  saved to localStorage, play again starts a fresh round, quit returns to the
+  start screen with the best line. Screenshots in `screenshots/` (start,
+  gameplay, results) were captured during this playtest. The playtest was
+  re-run after the WebStorm inspection fixes and passed 16 of 16 again.
+- Live demo verification, 2026-12-12: GitHub Pages build status "built", the
+  live URL returns HTTP 200, and the served index.html, app.js, and style.css
+  are byte-identical to the repo (SHA-256 compared). The exact live bytes
+  were then served over local HTTP and passed the same 16-check browser
+  playtest. Note: headless Chromium in this VM cannot open the live URL
+  directly because the VM egress proxy refuses its CONNECT tunnel
+  (ERR_TUNNEL_CONNECTION_FAILED); curl through the same proxy loads the
+  site fine, so this is a VM limitation, not a site problem.
+- WebStorm code inspection, 2026-12-12, see the tooling section above for
+  the findings and fixes.
 - Verified no em dash character appears in any shipped file, per the user
   writing rule.
 
 ## What remains before submission
 
-1. Publish the repo to GitHub (public, MIT license) and enable GitHub Pages.
-   Verify the live demo link loads and plays on desktop and mobile.
-2. Playtest on a real browser and a phone. Check touch targets, arena size on
-   small screens, and that rapid clicking cannot spawn duplicate targets.
+1. Done: repo published to GitHub (public, MIT license) and GitHub Pages
+   enabled. Live demo link verified on 2026-12-12.
+2. Done: playtested on a real browser (headless Chromium, 16 of 16 checks,
+   screenshots in `screenshots/`). Phone playtest not done yet: touch
+   targets and arena size on small screens still need a real mobile check.
 3. Record the demo video (under 3 minutes) and upload it.
 4. Write the Devpost project description and methodology from this document.
 5. Register on Devpost and submit before 12 Jan 2027 11:00 PT

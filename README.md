@@ -60,14 +60,20 @@ Then open http://localhost:8000 in your browser.
   best score.
 - `DESIGN.md`: concept, judging fit, JetBrains tooling, testing, and what
   remains before submission.
+- `.editorconfig`: code style used by the project (2 spaces, LF).
+- `screenshots/`: start, gameplay, and results screenshots captured during
+  the real browser playtest.
 
 ## JetBrains tooling
 
-Developed in WebStorm (IntelliJ IDEA as fallback) with JetBrains AI
-assistance for drafting and reviewing the game code. See DESIGN.md for the
-honest detail.
+WebStorm 2026.3.1 (build WS-263.8311.213, free non-commercial license) was
+used to verify this project on 2026-12-12: a headless code inspection of the
+whole project with the Project Default profile, plus a formatter dry-run.
+The inspection found an unused variable and a dead CSS rule, both fixed, and
+a grammar nit, also fixed. The formatter changes were reviewed and not
+applied because they were purely cosmetic reflows. JetBrains AI was not used.
+See DESIGN.md for the full honest record.
 
 ## License
 
-MIT. See LICENSE at the repo root after publishing (to be added before
-submission).
+MIT. See LICENSE at the repo root.

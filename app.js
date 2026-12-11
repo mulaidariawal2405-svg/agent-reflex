@@ -102,7 +102,7 @@
     var y = margin + Math.random() * (maxY - margin);
 
     var el = document.createElement("div");
-    el.className = "target";
+    el.className = "target shrinking";
     el.style.width = cfg.size + "px";
     el.style.height = cfg.size + "px";
     el.style.left = x + "px";
@@ -112,7 +112,6 @@
 
     var born = Date.now();
     var life = cfg.life;
-    var startSize = cfg.size;
     var shrinkTimer = setInterval(function () {
       var age = Date.now() - born;
       var left = 1 - age / life;
